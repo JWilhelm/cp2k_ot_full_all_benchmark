@@ -1,0 +1,12 @@
+[n2login3:1404475] SET LD_PRELOAD=/scratch/hpc-prf-dyncrys/eprop2d1_Jan/87_ot_preconditioner_nan/save_matrix.so
+PDSYEVD call 1 n 256 lld 256 nb 64 not finite in A 0 max|A| 8.399117e-01 INFO 0 not finite in Z 0 w1 -1.203165e+00 wn 3.767175e-01 align a 32 z 48 wk 0
+PDSYEVD call 2 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.203165e+00 INFO 0 not finite in Z 0 w1 -1.203165e+00 wn 3.767175e-01 align a 0 z 16 wk 32
+PDSYEVD call 3 n 2560 lld 2560 nb 64 not finite in A 0 max|A| 8.221697e+01 INFO 0 not finite in Z 0 w1 -1.053880e+02 wn 7.201019e+00 align a 16 z 16 wk 16
+PDSYEVD call 4 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.947731e+00 INFO 0 not finite in Z 0 w1 6.900016e-04 wn 2.932512e+00 align a 32 z 0 wk 32
+PDSYEVD call 5 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.398021e+00 INFO 0 not finite in Z 0 w1 1.419869e-03 wn 1.884939e+00 align a 32 z 48 wk 0
+PDSYEVD call 6 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.626619e+00 INFO 0 not finite in Z 0 w1 2.169579e-03 wn 1.950462e+00 align a 32 z 0 wk 48
+PDSYEVD call 7 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.616093e+00 INFO 0 not finite in Z 0 w1 2.488041e-03 wn 1.879898e+00 align a 48 z 48 wk 32
+PDSYEVD call 8 n 256 lld 256 nb 64 not finite in A 0 max|A| 9.249384e-01 INFO 0 not finite in Z 0 w1 -9.680131e-01 wn 1.458085e-01 align a 48 z 32 wk 16
+PDSYEVD call 9 n 256 lld 256 nb 64 not finite in A 0 max|A| 9.680131e-01 INFO 0 not finite in Z 0 w1 -9.680131e-01 wn 1.458085e-01 align a 48 z 32 wk 16
+PDSYEVD call 10 n 2560 lld 2560 nb 64 not finite in A 0 max|A| 9.173063e+01 INFO 0 not finite in Z 0 w1 -1.016663e+02 wn 7.309408e+00 align a 16 z 16 wk 16
+PDSYEVD call 11 n 256 lld 256 nb 64 not finite in A 0 max|A| 1.618352e+00 INFO 0 not finite in Z 0 w1 6.689108e-06 wn 1.630506e+00 align a 0 z 16 wk 48

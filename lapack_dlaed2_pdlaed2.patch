@@ -1,0 +1,30 @@
+--- pa/SRC/dlaed2.f	2026-12-27 10:53:54.337201717 +0100
++++ pb/SRC/dlaed2.f	2026-12-27 10:53:54.338201718 +0100
+@@ -401,9 +401,9 @@
+      $         COLTYP( NJ ) = 2
+             COLTYP( PJ ) = 4
+             CALL DROT( N, Q( 1, PJ ), 1, Q( 1, NJ ), 1, C, S )
+-            T = D( PJ )*C**2 + D( NJ )*S**2
+-            D( NJ ) = D( PJ )*S**2 + D( NJ )*C**2
+-            D( PJ ) = T
++            T = T*S**2
++            D( NJ ) = D( NJ ) - T
++            D( PJ ) = D( PJ ) + T
+             K2 = K2 - 1
+             I = 1
+    90       CONTINUE
+--- pa/SRC/pdlaed2.f	2026-12-27 10:53:54.344201727 +0100
++++ pb/SRC/pdlaed2.f	2026-12-27 10:53:54.345201729 +0100
+@@ -313,9 +313,9 @@
+                CALL DGERV2D( ICTXT, NP, 1, QBUF, NP, MYROW, PJCOL )
+                CALL DROT( NP, QBUF, 1, Q( 1, NJJ ), 1, C, S )
+             END IF
+-            T = D( PJ )*C**2 + D( NJ )*S**2
+-            D( NJ ) = D( PJ )*S**2 + D( NJ )*C**2
+-            D( PJ ) = T
++            T = T*S**2
++            D( NJ ) = D( NJ ) - T
++            D( PJ ) = D( PJ ) + T
+             K2 = K2 - 1
+             I = 1
+    70       CONTINUE
