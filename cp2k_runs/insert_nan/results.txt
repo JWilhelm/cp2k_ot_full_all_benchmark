@@ -1,0 +1,32 @@
+master H2O-plan-2.inp call 1 | NaN put into call 1, matrix size 4 |  [ABORT] ERROR in PDSYEVD: Matrix diagonalization failed (INFO = -5) O  | energy 
+pr H2O-plan-2.inp call 1 | NaN put into call 1, matrix size 4 |  [ABORT] ERROR in PDSYEVD: Matrix diagonalization failed (INFO = -5) O  | energy 
+master H2O-plan-2.inp call 2 | NaN put into call 2, matrix size 4 |  | energy -17.161506378926337
+pr H2O-plan-2.inp call 2 | NaN put into call 2, matrix size 4 |  | energy -17.161506378926333
+master H2O-plan-2.inp call 3 | NaN put into call 3, matrix size 23 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 3 | NaN put into call 3, matrix size 23 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master H2O-plan-2.inp call 4 | NaN put into call 4, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 4 | NaN put into call 4, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+master H2O-plan-2.inp call 5 | NaN put into call 5, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 5 | NaN put into call 5, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+master H2O-plan-2.inp call 6 | NaN put into call 6, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 6 | NaN put into call 6, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+master H2O-plan-2.inp call 7 | NaN put into call 7, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 7 | NaN put into call 7, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+master H2O-plan-2.inp call 8 | NaN put into call 8, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+pr H2O-plan-2.inp call 8 | NaN put into call 8, matrix size 4 |  [ABORT] Core Hamiltonian energy is an abnormal value (NaN/Inf). O  | energy 
+master he_ot_fixed_strict_full_all.inp call 1 | NaN put into call 1, matrix size 1 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 1 | NaN put into call 1, matrix size 1 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 2 | NaN put into call 2, matrix size 1 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 2 | NaN put into call 2, matrix size 1 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 3 | NaN put into call 3, matrix size 1 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 3 | NaN put into call 3, matrix size 1 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 4 | NaN put into call 4, matrix size 1 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 4 | NaN put into call 4, matrix size 1 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 5 | NaN put into call 5, matrix size 5 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 5 | NaN put into call 5, matrix size 5 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 6 | NaN put into call 6, matrix size 5 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 6 | NaN put into call 6, matrix size 5 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 7 | NaN put into call 7, matrix size 5 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 7 | NaN put into call 7, matrix size 5 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 
+master he_ot_fixed_strict_full_all.inp call 8 | NaN put into call 8, matrix size 5 |  [ABORT] CPASSERT failed O  | energy 
+pr he_ot_fixed_strict_full_all.inp call 8 | NaN put into call 8, matrix size 5 |  [ABORT] NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL O  | energy 

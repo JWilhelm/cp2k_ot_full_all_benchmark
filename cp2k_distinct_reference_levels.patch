@@ -1,8 +1,27 @@
 diff --git a/src/preconditioner_makes.F b/src/preconditioner_makes.F
-index 69d9aca..5b121a8 100644
+index 69d9aca..def7dbb 100644
 --- a/src/preconditioner_makes.F
 +++ b/src/preconditioner_makes.F
-@@ -161,9 +161,9 @@ CONTAINS
+@@ -74,6 +74,7 @@ MODULE preconditioner_makes
+    USE low_rank_preconditioner_model,   ONLY: low_rank_select_rank
+    USE mathconstants,                   ONLY: z_one,&
+                                               z_zero
++   USE mathlib,                         ONLY: abnormal_value
+    USE parallel_gemm_api,               ONLY: parallel_gemm
+    USE preconditioner_types,            ONLY: preconditioner_type
+ #include "./base/base_uses.f90"
+@@ -129,6 +130,10 @@ CONTAINS
+          CALL cp_cfm_heevd(matrix_tmp, preconditioner_env%complex_fm, preconditioner_env%full_evals)
+          CALL cp_cfm_triangular_multiply(matrix_s_copy, preconditioner_env%complex_fm)
+       END IF
++      ! ScaLAPACK can return NaN without an error code.
++      IF (abnormal_value(cp_cfm_norm(preconditioner_env%complex_fm, 'F'))) THEN
++         CPABORT("NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL")
++      END IF
+       k = SIZE(preconditioner_env%occ_evals)
+       preconditioner_env%full_evals(1:k) = preconditioner_env%occ_evals(:)
+       CALL cp_cfm_to_cfm(matrix_c0, preconditioner_env%complex_fm, k)
+@@ -161,9 +166,9 @@ CONTAINS
        CHARACTER(LEN=*), PARAMETER :: routineN = 'prepare_complex_full_all'
        REAL(KIND=dp), PARAMETER                           :: fudge_factor = 0.25_dp
  
@@ -15,7 +34,7 @@ index 69d9aca..5b121a8 100644
        REAL(KIND=dp), ALLOCATABLE, DIMENSION(:)           :: residual_norm_sq
        TYPE(cp_cfm_type)                                  :: matrix_chc, matrix_hc0, matrix_sc0, &
                                                              matrix_sc_chc, matrix_shifted_sc
-@@ -209,7 +209,7 @@ CONTAINS
+@@ -209,7 +214,7 @@ CONTAINS
        ! Estimate the S^-1 norm of the Ritz residual, R = H C - S C epsilon.
        ! As in the real FULL_ALL implementation, use it to prevent an inaccurate
        ! reference subspace from producing an overly aggressive preconditioner.
@@ -24,7 +43,7 @@ index 69d9aca..5b121a8 100644
        IF (PRESENT(c0_evals)) THEN
           preconditioner_env%occ_evals(:) = c0_evals(1:k)
        ELSE
-@@ -250,17 +250,22 @@ CONTAINS
+@@ -250,17 +255,22 @@ CONTAINS
        CALL cp_cfm_triangular_invert(matrix_s_copy)
        CALL cp_cfm_triangular_multiply(matrix_s_copy, reduced_h, side='R')
        CALL cp_cfm_triangular_multiply(matrix_s_copy, reduced_h, transa_tr='C')
@@ -50,7 +69,7 @@ index 69d9aca..5b121a8 100644
        CALL cp_cfm_release(matrix_shifted_sc)
        CALL cp_cfm_release(matrix_sc_chc)
        CALL cp_cfm_release(matrix_chc)
-@@ -881,9 +886,9 @@ CONTAINS
+@@ -881,9 +891,9 @@ CONTAINS
        CHARACTER(LEN=*), PARAMETER                        :: routineN = 'make_full_all'
        REAL(KIND=dp), PARAMETER                           :: fudge_factor = 0.25_dp
  
@@ -63,7 +82,7 @@ index 69d9aca..5b121a8 100644
        TYPE(cp_fm_struct_type), POINTER                   :: fm_struct_tmp
        TYPE(cp_fm_type)                                   :: matrix_hc0, matrix_left, matrix_sc0, &
                                                              matrix_shc0, matrix_tmp, ortho
-@@ -996,9 +1001,16 @@ CONTAINS
+@@ -996,9 +1006,16 @@ CONTAINS
        END IF
  
        ! Every complementary eigenvalue is >= -||H_projected||_inf in this basis.
@@ -83,3 +102,15 @@ index 69d9aca..5b121a8 100644
        CALL choose_eigv_solver(matrix_tmp, matrix_pre, preconditioner_env%full_evals)
        IF (PRESENT(matrix_s)) THEN
           SELECT CASE (preconditioner_env%cholesky_use)
+@@ -1012,6 +1029,11 @@ CONTAINS
+          CALL cp_fm_release(ortho)
+       END IF
+ 
++      ! ScaLAPACK can return NaN without an error code.
++      IF (abnormal_value(cp_fm_norm(matrix_pre, 'F'))) THEN
++         CPABORT("NaN or Inf in the eigenvectors of the OT preconditioner FULL_ALL")
++      END IF
++
+       ! Restore the reference energies in the same column order as C0.
+       IF (PRESENT(common_reference)) preconditioner_env%occ_evals(:) = common_reference
+       preconditioner_env%full_evals(1:k) = preconditioner_env%occ_evals(:)

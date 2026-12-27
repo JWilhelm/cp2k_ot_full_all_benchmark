@@ -26,7 +26,7 @@ program parallel
   call pdsyevd('V','U',n,b,1,1,desc,w,z,1,1,desc,wk,lw,iw,liw,info)
   i=count(.not.(abs(z)<=huge(1d0))); m=info
   call mpi_allreduce(mpi_in_place,i,1,mpi_integer,mpi_sum,mpi_comm_world,j); call mpi_allreduce(mpi_in_place,m,1,mpi_integer,mpi_max,mpi_comm_world,j)
-  ntr=ntr+1; if(i>0.or.m/=0) then; nbad=nbad+1; if(me==0) write(*,'(a,i4,3(a,i8))') '  trial',ntr,' INFO rank 0',info,' largest INFO',m,' not finite',i; end if
+  ntr=ntr+1; if(i>0.or.m/=0) then; nbad=nbad+1; if(me==0) write(*,'(a,i4,4(a,i8))') '  trial',ntr,' INFO rank 0',info,' largest INFO',m,' not finite in Z',i,' in w',count(.not.(abs(w)<=huge(1d0))); end if
   q1=mpi_wtime()-t; call mpi_bcast(q1,1,mpi_double_precision,0,mpi_comm_world,j); if(q1(1)>240) exit
  end do
  if(me==0) write(*,*) 'ranks',np,'failed',nbad,'of',ntr

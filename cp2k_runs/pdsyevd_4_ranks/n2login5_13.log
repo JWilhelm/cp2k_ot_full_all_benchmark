@@ -1,0 +1,5 @@
+  trial   2 INFO rank 0       0 largest INFO       0 not finite in Z 5137920 in w       1
+  trial  19 INFO rank 0       0 largest INFO       0 not finite in Z 5137920 in w       0
+  trial  20 INFO rank 0       0 largest INFO       0 not finite in Z 5137920 in w       0
+  trial  49 INFO rank 0       0 largest INFO       0 not finite in Z 5137920 in w       0
+ ranks           4 failed           4 of          55
